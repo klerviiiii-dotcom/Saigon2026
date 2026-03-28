@@ -1,0 +1,167 @@
+index.html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>西貢之旅 ✨</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --purin-yellow: #F7E3AF;
+            --purin-brown: #7A5134;
+            --bg-cream: #FFFDF3;
+            --line-blue: #A9D1E1;
+        }
+
+        body {
+            font-family: 'PingFang TC', sans-serif;
+            margin: 0;
+            background-color: var(--bg-cream);
+            color: var(--purin-brown);
+        }
+
+        /* --- 頂部固定區域 --- */
+        .fixed-header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 🏆 滿版不失真核心設定 */
+        header {
+            width: 100%;
+            /* 根據您的原圖比例設定，確保寬度撐滿時高度自動等比伸縮 */
+            aspect-ratio: 1.91 / 1; 
+            background-image: url('https://i.ibb.co/sd9ztYRt/IMG-3122.jpg');
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 分頁按鈕區域 */
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            padding: 12px 8px;
+            background: white;
+            gap: 8px;
+            border-bottom: 2px solid var(--purin-yellow);
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+
+        .tab-item {
+            padding: 10px 18px;
+            border-radius: 25px;
+            border: 2px solid var(--purin-yellow);
+            color: var(--purin-brown);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tab-item.active {
+            background: var(--purin-brown);
+            color: white;
+            border-color: var(--purin-brown);
+        }
+
+        /* --- 內容區域優化 --- */
+        .page-content-wrapper {
+            /* 🚀 關鍵修復：加大此處數值，防止內容被上方固定 Header 遮住 */
+            padding-top: calc(52vw + 65px); 
+            padding-left: 15px;
+            padding-right: 15px;
+            padding-bottom: 40px;
+        }
+
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: fadeIn 0.3s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 行前清單卡片 */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            border: 3px dashed var(--line-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .category-tag {
+            background: #FFEBB7;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .check-list { list-style: none; padding: 0; margin: 0; }
+        .check-list li {
+            padding: 15px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+        .check-list input { 
+            margin-right: 15px; 
+            transform: scale(1.4); 
+            accent-color: var(--purin-brown);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="fixed-header">
+        <header></header> <nav class="nav-tabs">
+            <a href="#" class="tab-item active" onclick="switchPage('prep', this)">💼 行前準備</a>
+            <a href="#" class="tab-item" onclick="switchPage('d1', this)">4/5 (日) 抵達</a>
+            <a href="#" class="tab-item" onclick="switchPage('d2', this)">4/6 (一)</a>
+            <a href="#" class="tab-item" onclick="switchPage('d3', this)">4/7 (二)</a>
+        </nav>
+    </div>
+
+    <div class="page-content-wrapper">
+        <div id="prep" class="page-content active">
+            <div class="card">
+                <div class="category-tag">🎒 行前清單 Check!</div>
+                <ul class="check-list">
+                    <li><input type="checkbox" checked> 🛂 護照 & 簽證影本</li>
+                    <li><input type="checkbox"> 💵 換好 2,000萬+ 越南盾 VND</li>
+                    <li><input type="checkbox"> 📱 網卡 Sim 卡開通</li>
+                    <li><input type="checkbox"> 🚕 Grab App 綁定信用卡</li>
+                    <li><input type="checkbox"> 🍕 預約 Pizza 4P's (Ben Thanh)</li>
+                    <li><input type="checkbox"> 💆‍♀️ 預約 Miu Miu & Co Phong 按摩</li>
+                </ul>
+            </div>
+            <p style="text-align: center; font-size: 1.8rem; margin-top: 25px;">🍮🛫🛵🍜👨‍🍳🍞</p>
+        </div>
+
+        <div id="d1" class="page-content">
+            <div class="card"><div class="category-tag">Day 1</div><p>抵達胡志明市行程載入中...</p></div>
+        </div>
+    </div>
+
+    <script>
+        function switchPage(pageId, elm) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            elm.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
